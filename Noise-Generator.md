@@ -1,0 +1,35 @@
+The noise waveform is generated taking the output of eight selected bits from a 23 bit Fibonacci [LFSR](https://en.wikipedia.org/wiki/Linear-feedback_shift_register#Fibonacci_LFSRs). There are actually 24 bits on chip but the last one is unused. The register is clocked when bit 19 of the oscillator goes high and has taps at bits 17 and 22. The register can be "reset" using the test bit: the c1 gate stays open and the output inverters slowly settle high.
+
+Each bit is formed by two inverters feeding each other through the gates c1 and c2, while the gate LC controls the shifting. The output from bits 0, 2, 5, 9, 11, 14, 18 and 20 is sent to the waveform selector.
+
+[[images/LFSR_bit_IC.png]]
+
+[[images/LFSR_bit.png]]
+
+The bit gates c1, c2 and LC are controlled by the following clock generator. When the test bit is set clk is grounded, so the c1 and c2 gates are open and the LC gate is closed, connecting  adjacent bits.
+
+[[images/LFSR_clock_IC.png]]
+
+[[images/LFSR_clock.png]]
+
+The clk signal in the above picture is derived from the output of oscillator's bit 19:
+
+[[images/LFSR_clk_IC.png]]
+
+[[images/LFSR_clk.png]]
+
+When shifting bit 0 is fed with the xor of bits 17 and 22, unless the test bit is set, in which case the bit 17 is inverted (xor'ed with 1).
+
+[[images/LFSR_xor_IC.png]]
+
+The output results from the following expression:
+    bit0 = ¬((ns17 ∧ a) ∨ b) = ¬(ns17 ∧ a) ∧ ¬b
+
+where:
+    a = (/reset_phi2 ∨ test_phi2 ∨ ns22)
+    b = ¬(ns17 ∨ a)
+
+resulting in:
+    bit0 = ¬(ns17 ∧ a) ∧ (ns17 ∨ a) = ns17 ⊕ A = ns17 ⊕ (/reset_phi2 ∨ test_phi2 ∨ ns22)
+
+[[images/LFSR_xor.png]]
