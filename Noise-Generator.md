@@ -23,13 +23,13 @@ When shifting bit 0 is fed with the xor of bits 17 and 22, unless the test bit i
 [[images/LFSR_xor_IC.png]]
 
 The output results from the following expression:
-    bit0 = ¬((ns17 ∧ a) ∨ b) = ¬(ns17 ∧ a) ∧ ¬b
+* bit0 = ¬((ns17 ∧ a) ∨ b) = ¬(ns17 ∧ a) ∧ ¬b
 
 where:
-    a = (/reset_phi2 ∨ test_phi2 ∨ ns22)
-    b = ¬(ns17 ∨ a)
+* a = (/reset_phi2 ∨ test_phi2 ∨ ns22)
+* b = ¬(ns17 ∨ a)
 
 resulting in:
-    bit0 = ¬(ns17 ∧ a) ∧ (ns17 ∨ a) = ns17 ⊕ A = ns17 ⊕ (/reset_phi2 ∨ test_phi2 ∨ ns22)
+* bit0 = ¬(ns17 ∧ a) ∧ (ns17 ∨ a) = ns17 ⊕ A = ns17 ⊕ (/reset_phi2 ∨ test_phi2 ∨ ns22)
 
 [[images/LFSR_xor.png]]
