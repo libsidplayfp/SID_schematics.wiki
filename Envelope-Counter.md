@@ -10,17 +10,17 @@ The even bits are comprised of an XOR logic that sums the Carry in and the previ
 [[images/counter_bit_even.png]]
 
 The carry output is calculated as following:
-Cout = ¬(/Cin ∨ /bit_old)
+* Cout = ¬(/Cin ∨ /bit_old)
 
 The new bit value is obtained with this formula:
-bit_new = ¬(Cout ∨ (/bit_old ∧ /Cin))
+* bit_new = ¬(Cout ∨ (/bit_old ∧ /Cin))
 		= /Cin ⊕ /bit_old
 
 And the bit output is calculated as:
-cnt_out = ¬((bit_new ∧ ¬cnt_up) ∨ (¬bit_new ∧ cnt_up))
+* cnt_out = ¬((bit_new ∧ ¬cnt_up) ∨ (¬bit_new ∧ cnt_up))
 		= ¬(bit_new ⊕ cnt_up)
 
-(bit_old is used in place of /bit_old when cnt_clk_inv is active)
+> (bit_old is used in place of /bit_old when cnt_clk_inv is active)
 
 
 For the odd bits the first XOR logic is  inverted.
@@ -28,17 +28,17 @@ For the odd bits the first XOR logic is  inverted.
 [[images/counter_bit_odd.png]]
 
 The carry output is calculated as following:
-/Cout = ¬(Cin  ∧ bit_old)
+* /Cout = ¬(Cin  ∧ bit_old)
 
 And the new bit value is calculated as:
-/bit_new = ¬(/Cout  ∧ (bit_old ∨ Cin))
+* /bit_new = ¬(/Cout  ∧ (bit_old ∨ Cin))
 		= ¬(Cin ⊕ bit_old)
 
 And the bit output is calculated as:
-/cnt_out = ¬((/bit_new  ∧ ¬cnt_up) ∨ (¬/bit_new  ∧ cnt_up))
+* /cnt_out = ¬((/bit_new  ∧ ¬cnt_up) ∨ (¬/bit_new  ∧ cnt_up))
 		= ¬(/bit_new ⊕ cnt_up)
 
-(/bit_old is used in place of bit_old when cnt_clk_inv is active)
+> (/bit_old is used in place of bit_old when cnt_clk_inv is active)
 
 
 
