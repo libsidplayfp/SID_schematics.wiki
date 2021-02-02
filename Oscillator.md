@@ -19,8 +19,8 @@ And this one calculates the inverted carry:
 [[images/Osc_carry.png]]
 
 resulting in the following expressions:
-/S = ¬((osc_x ∧ freq_x ∧ Cin) ∨ (/Cout ∧ (osc_x ∨ freq_x ∨ Cin))
-/Cout = ¬((osc_x ∧ freq_x) ∨ (Cin ∧ (osc_x ∨ freq_x)))
+* /S = ¬((osc_x ∧ freq_x ∧ Cin) ∨ (/Cout ∧ (osc_x ∨ freq_x ∨ Cin))
+* /Cout = ¬((osc_x ∧ freq_x) ∨ (Cin ∧ (osc_x ∨ freq_x)))
 
 The resulting sum is latched (inverted for odd bits) at sid_clk2 and then NORed with the osc_rst signal at sid_clk1 producing the output. So when osc_rst is high the oscillator is reset to zero.
 The output is sent back to the adder, after passing through an inverter for odd bits. The output of the upper 12 bits is then used for the actual waveform generation.
@@ -34,7 +34,7 @@ The osc_rst line is controlled by the following circuit:
 [[images/Oscillator_rst.png]]
 
 giving the following expression:
-osc_rst = ¬(¬test ∧ (¬sync ∨ ¬V3 ∨ V3_prev))
+* osc_rst = ¬(¬test ∧ (¬sync ∨ ¬V3 ∨ V3_prev))
 = test ∨ (sync ∧ V3 ∧ ¬V3_prev)
 
 where V3 is the MSB of the preceeding voice generator and V3_prev is the value of V3 during the previous clock cycle.
