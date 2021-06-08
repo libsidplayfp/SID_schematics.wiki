@@ -16,9 +16,9 @@ The gates are controlled by the Gate bit and the R0 signal (counting direction):
 
 So we have:
 
-atk_gate = R0
-dec_gate = ¬(rel_gate ∨ R0) = ¬R0 ∧ Gate
-rel_gate = ¬(R0 ∨ Gate) = ¬R0 ∧ ¬Gate
+* atk_gate = R0
+* dec_gate = ¬(rel_gate ∨ R0) = ¬R0 ∧ Gate
+* rel_gate = ¬(R0 ∨ Gate) = ¬R0 ∧ ¬Gate
 
 One funny fact is that in the first cycle of the attack and decay phases the wrong rate is used, as the R0 line reacts with one cycle delay.
 
