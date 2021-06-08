@@ -22,7 +22,7 @@ Here is the input carry for bit 0 (the rest of the circuit is included in previo
 
 [[images/Carry_zero_IC.png]]
 
-Again two cross-connected NOR gates forming an SR flip-flop which enables the counter when gate raises or on chip reset and disables it when the 0x00 signals triggers.
+Again two cross-connected NOR gates forming an SR flip-flop which enables the counter when gate raises or on chip reset and disables it when the 0x00 signal triggers.
 Another NOR gate controls the clocking of the counter when it's active based on the release_reset and count=sustain signals.
 
 [[images/Carry_zero.png]]
