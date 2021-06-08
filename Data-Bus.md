@@ -11,7 +11,7 @@ The value at the gates of the two transistors on the right side of the picture (
 * a = ¬(¬(¬(¬Dx ∨ sid_rst)) ∨ /write) = Dx ∧ ¬sid_rst ∧ ¬/write
 * b = ¬(¬(¬Dx ∨ sid_rst) ∨ /write) = ¬(Dx ∧ ¬sid_rst) ∧ ¬/write
 
-where Dx is the xth bit pin. The resulting truth table is then:
+where Dx is the xth bit pin of the data bus. The resulting truth table is then:
 
 Dx| sid_rst|/write | a| b | DBx
 --|--------|------|--|---|-----
@@ -35,8 +35,8 @@ The output is based on NAND ports driven by the /Read signal:
 
 The value at the gates of the two transistors on the right are described by the following expressions:
 
-a = ¬(¬(DBx ∧ ¬/read)) = DBx ∧ ¬/read
-b = ¬(¬(¬DBx ∧ ¬/read)) = ¬DBx ∧ ¬/read
+* a = ¬(¬(DBx ∧ ¬/read)) = DBx ∧ ¬/read
+* b = ¬(¬(¬DBx ∧ ¬/read)) = ¬DBx ∧ ¬/read
 
 where DBx is the data bus bit x. The resulting truth table is then:
 
