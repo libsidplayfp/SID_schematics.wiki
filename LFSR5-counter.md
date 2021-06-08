@@ -1,14 +1,16 @@
-The LFSR5 counter is based on the circuitry we know from the LFST15 counter,
+The LFSR5 counter further divides the clock during the decay/release phases to approximante an exponential curve.
+
+It isbased on the circuitry we know from the LFST15 counter,
 it just looks a little bit more complicated:
 
 [[images/env_lfsr5.png]]
 
 Either LFSR5_clkS (shift) or LFSR5_clkH (don't shift, hold value)
-is active during sid_clk2 =1.
+is active during sid_clk2.
 
 Having that feedback path controlled by LFSR5_clkH was necessary
 because else the LFSR5 counter would lose the stored bits
-after 10..15ms or so without LFSR5_clkS being '1'.
+after some time without LFSR5_clkS being high.
 
 
 
