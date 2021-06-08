@@ -1,10 +1,11 @@
-The Oscillator is a 24-bit phase-accumulating register which is added at each cycle to a 16-bit value that controls the pitch.
+The Oscillator is a 24-bit phase-accumulating register which is incremented at each cycle by adding a 16-bit programmable value that controls the pitch.
+
 Here is one of the bits, the Frequency register on the right and a [ripple-carry adder](https://en.wikipedia.org/wiki/Adder_(electronics)#Ripple-carry_adder) on the left. Even bits have inverted logic to save some silicon and speed up the carry chain.
 
 [[images/Oscillator_bit_IC.png]]
 
 The freq register bits are formed by a couple of inverters where the feedback loop is clocked by sid_clk1.
-The input is taken from the data bus for the lower 16 bits while upper 8 bits are grounded. The input is enabled by the $0 line for the low eight bits and $1 for the others.
+The input is taken from the data bus for the lower 16 bits while upper 8 bits are grounded. The input is enabled by the $0 line (FREQLO) for the low eight bits and $1 (FREQHI) for the others.
 
 [[images/Freq.png]]
 
