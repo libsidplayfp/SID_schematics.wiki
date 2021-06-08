@@ -3,7 +3,7 @@ In this picture we can see the Pulse Width register bit on the right and an adde
 
 [[images/PulseBit_IC.png]]
 
-The PulseWidth register bits are formed by a couple of inverters where the feedback loop is clocked by sid_clk1. The input is taken from the data bus and is enabled by the $2 line for the low eight bits and $3 for the others.
+The PulseWidth register bits are formed by a couple of inverters where the feedback loop is clocked by sid_clk1. The input is taken from the data bus and is enabled by the $2 line (PWLO) for the low eight bits and $3 (PWHI) for the others.
 
 [[images/PulseWidth.png]]
 
