@@ -33,3 +33,41 @@ resulting in:
 * bit0 = ¬(ns17 ∧ a) ∧ (ns17 ∨ a) = ns17 ⊕ A = ns17 ⊕ (/reset_phi2 ∨ test_phi2 ∨ ns22)
 
 [[images/LFSR_xor.png]]
+
+According to the timing diagrams and the schematics the shift is performed in two steps and starts one cycle after bit 19 of the oscillator goes high. The following table shows the noise clock status during shifting:
+~~~
+     | bit19 | clk | LC c1 c2 |
+-----|-------|-----|----------|
+clk1 |   0   |  1  | 0  1  1  |
+clk2 |   0   |  1  | 0  1  1  |
+-----|-------|-----|----------|
+clk1 |   1   |  1  | 0  1  1  | <- bit19 raises
+clk2 |   1   |  1  | 0  1  1  |
+-----|-------|-----|----------|
+clk1 |   1   |  0  | 1  0  0  | <- shift phase 1
+clk2 |   1   |  0  | 1  0  0  |
+-----|-------|-----|----------|
+clk1 |   1   |  1  | 0  1  0  | <- shift phase 2
+clk2 |   1   |  1  | 0  1  1  |
+~~~
+
+In the first step bits are interconnected and the output of each bit is latched into the following.
+In the first clock half of the second step the latched value becomes active.
+~~~
+    bit n     |   bit n+1
+ latch output | latch output
+--------------|--------------
+   A <-> A    |   B <-> B
+   A <-> A    |   B <-> B
+--------------|--------------
+   A <-> A    |   B <-> B
+   A <-> A    |   B <-> B
+--------------|--------------
+   X     A  --|-> A     B      <- shift phase 1
+   X     A  --|-> A     B
+--------------|--------------
+   X --> X    |   A --> A      <- shift phase 2
+   X <-> X    |   A <-> A
+~~~
+
+If test or reset signals are active the phase 1 is repeated at each cycle until the signal is released triggering the second phase.
