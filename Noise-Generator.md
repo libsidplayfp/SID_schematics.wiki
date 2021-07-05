@@ -36,7 +36,7 @@ resulting in:
 
 According to the timing diagrams and the schematics the shift is performed in two steps and starts one cycle after bit 19 of the oscillator goes high. The following table shows the noise clock status during shifting:
 ~~~
- clk | bit19 | clk | LC c1 c2 |
+     | bit19 | clk | LC c1 c2 |
 -----|-------|-----|----------|
 phi1 |   0   |  1  | 0  1  1  |
 phi2 |   0   |  1  | 0  1  1  |
