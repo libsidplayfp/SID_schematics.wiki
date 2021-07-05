@@ -12,11 +12,31 @@ The bit gates c1, c2 and LC are controlled by the following clock generator. Whe
 
 [[images/LFSR_clock.png]]
 
+The outputs results from the following expressions:
+* c2 = ¬(¬clk_phi2 ∨ ¬clk) = clk_phi2 ∧ clk
+* c1 = ¬(¬clk ∨ LC) = clk ∧ ¬LC
+* LC = ¬(c1 ∨ clk) = ¬clk ∧ ¬c1
+
 The clk signal in the above picture is derived from the output of oscillator's bit 19:
 
 [[images/LFSR_clk_IC.png]]
 
 [[images/LFSR_clk.png]]
+
+The output results from the following expression:
+* clk = ¬(sid_rst ∨ test ∨ (b ∧ ¬b_prev))
+
+where:
+* b = ¬(¬bit19_prev ∧ sid_rst) = bit19_prev ∨ ¬sid_rst
+
+~~~
+t | clk | c1 c2 LC
+--|-----|----------
+0 |  0  | 0  0  1
+1 |  1  | 1  0  0
+2 |  1  | 1  1  0
+3 |  0  | 0  0  1
+~~~
 
 When shifting bit 0 is fed with the xor of bits 17 and 22, unless the test bit is set, in which case the bit 17 is inverted (xor'ed with 1).
 
