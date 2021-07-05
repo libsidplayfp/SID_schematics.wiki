@@ -27,7 +27,7 @@ The output results from the following expression:
 * clk = ¬(sid_rst ∨ test ∨ (b ∧ ¬b_prev))
 
 where:
-* b = ¬(¬bit19_prev ∧ sid_rst) = bit19_prev ∨ ¬sid_rst
+* b = bit19_prev
 
 ~~~
 t | clk | c1 c2 LC
