@@ -36,19 +36,19 @@ resulting in:
 
 According to the timing diagrams and the schematics the shift is performed in two steps and starts one cycle after bit 19 of the oscillator goes high. The following table shows the noise clock status during shifting:
 ~~~
-     | bit19 | clk | LC c1 c2 |
+ clk | bit19 | clk | LC c1 c2 |
 -----|-------|-----|----------|
-clk1 |   0   |  1  | 0  1  1  |
-clk2 |   0   |  1  | 0  1  1  |
+phi1 |   0   |  1  | 0  1  1  |
+phi2 |   0   |  1  | 0  1  1  |
 -----|-------|-----|----------|
-clk1 |   1   |  1  | 0  1  1  | <- bit19 raises
-clk2 |   1   |  1  | 0  1  1  |
+phi1 |   1   |  1  | 0  1  1  | <- bit19 raises
+phi2 |   1   |  1  | 0  1  1  |
 -----|-------|-----|----------|
-clk1 |   1   |  0  | 1  0  0  | <- shift phase 1
-clk2 |   1   |  0  | 1  0  0  |
+phi1 |   1   |  0  | 1  0  0  | <- shift phase 1
+phi2 |   1   |  0  | 1  0  0  |
 -----|-------|-----|----------|
-clk1 |   1   |  1  | 0  1  0  | <- shift phase 2
-clk2 |   1   |  1  | 0  1  1  |
+phi1 |   1   |  1  | 0  1  0  | <- shift phase 2
+phi2 |   1   |  1  | 0  1  1  |
 ~~~
 
 In the first step bits are interconnected and the output of each bit is latched into the following.
