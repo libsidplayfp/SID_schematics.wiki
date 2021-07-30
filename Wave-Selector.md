@@ -9,6 +9,6 @@ There are twelve bits each with four inputs for the different waveforms connecte
 
 [[images/Waveform_selector.png]]
 
-An interesting thing to note is that in the 8580 the upper eight triangle selector transistors are narrower than the others, meaning more resistance, while the lower four and the sawtooth ones are slightly wider. In the 6581 all selector transistors are the same size except for the pulse ones which are sligthly longer.
+An interesting thing to note is that in the 8580 the upper eight triangle selector transistors are narrower than the others, meaning more resistance, while the lower four and the sawtooth ones are slightly wider. In the 6581 all selector transistors are the same size except for the pulse ones which looks sligthly longer (but it might be just an effect of vectorization).
 
 [[images/Waveform_selector_8580_IC.png]]
