@@ -1,3 +1,5 @@
+[[Home]]  
+
 # Control Logic
 [[Clock]]  
 [[Reset]]  
