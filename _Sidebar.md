@@ -33,8 +33,8 @@
 [[8580 DACs]]  
 [[8580 Virtual ground]]  
 [[8580 AC Voltage divider]]  
-[[8580 Filter overview]]  
 [[8580 Opamps]]  
+[[8580 Filter overview]]  
 
 # Paddles
 [[Paddles Overview]]  
