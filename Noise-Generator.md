@@ -1,4 +1,4 @@
-The noise waveform is generated taking the output of eight selected bits from a 23 bit Fibonacci [LFSR](https://en.wikipedia.org/wiki/Linear-feedback_shift_register#Fibonacci_LFSRs). There are actually 24 bits on chip but the last one is unused. The register is clocked when bit 19 of the oscillator goes high and has taps at bits 17 and 22. The register can be "reset" using the test bit: the c1 gate stays open and the output inverters slowly settle high.
+The noise waveform is generated taking the output of eight selected bits from a 23 bit Fibonacci [LFSR](https://en.wikipedia.org/wiki/Linear-feedback_shift_register#Fibonacci_LFSRs). There are actually 24 bits on chip but the last one is unused. The register is clocked when bit 19 of the oscillator goes high and has taps at bits 17 and 22.
 
 Each bit is formed by two inverters feeding each other through the gates c1 and c2, while the gate LC controls the shifting. The output from bits 0, 2, 5, 9, 11, 14, 18 and 20 is sent to the waveform selector.
 
@@ -6,7 +6,7 @@ Each bit is formed by two inverters feeding each other through the gates c1 and 
 
 [[images/LFSR_bit.png]]
 
-The bit gates c1, c2 and LC are controlled by the following clock generator. When the test bit is set clk is grounded, so the c1 and c2 gates are open and the LC gate is closed, connecting  adjacent bits.
+The bit gates c1, c2 and LC are controlled by the following clock generator. When the test bit is set clk is grounded, so the c1 and c2 gates are open and the LC gate is closed, connecting  adjacent bits. This means that setting and resetting the test bit forces a shift of the register pushing an 1 in the feedback XOR. Also the register can be "reset" using the test bit: the c1 gate stays open and the output inverters slowly settle high at a speed dependent on the manufacturing spec of the chip.
 
 [[images/LFSR_clock_IC.png]]
 
@@ -24,10 +24,7 @@ The clk signal in the above picture is derived from the output of oscillator's b
 [[images/LFSR_clk.png]]
 
 The output results from the following expression:
-* clk = ¬(sid_rst ∨ test ∨ (b ∧ ¬b_prev))
-
-where:
-* b = bit19_prev
+* clk = ¬(sid_rst ∨ test ∨ (bit19[t-1] ∧ ¬bit19[t-2]))
 
 ~~~
 t | clk | c1 c2 LC
@@ -38,7 +35,7 @@ t | clk | c1 c2 LC
 3 |  0  | 0  0  1
 ~~~
 
-When shifting bit 0 is fed with the xor of bits 17 and 22, unless the test bit is set, in which case the bit 17 is inverted (xor'ed with 1).
+When shifting bit 0 is fed with the XOR of bits 17 and 22, unless the test bit is set, in which case the bit 17 is inverted (XORed with 1).
 
 [[images/LFSR_xor_IC.png]]
 
