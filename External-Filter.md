@@ -1,4 +1,4 @@
-Technically not part of the chip but to operate properly the 6581 audio output needs a pull-down resistor (1KOhm recommended, not needed on 8580). SID audio output should be AC-coupled to any amplifier with an electrolytic capacitor in the 1-10 uF range.
+Technically not part of the chip but to operate properly the 6581 audio output needs a pull-down resistor (1KOhm recommended, not required for the 8580). SID audio output should be AC-coupled to any amplifier with an electrolytic capacitor in the 1-10 uF range.
 
 [[images/external_filter.png]]
 
