@@ -17,6 +17,15 @@ The outputs results from the following expressions:
 * c1 = ¬(¬clk ∨ LC) = clk ∧ ¬LC
 * LC = ¬(c1 ∨ clk) = ¬clk ∧ ¬c1
 
+~~~
+ clk | c1 c2 LC
+-----|----------
+  1  | 1  1  0
+  0  | 0  0  1
+  1  | 1  0  0
+  1  | 1  1  0
+~~~
+
 The clk signal in the above picture is derived from the output of oscillator's bit 19:
 
 [[images/LFSR_clk_IC.png]]
@@ -27,12 +36,21 @@ The output results from the following expression:
 * clk = ¬(sid_rst ∨ test ∨ (bit19[t-1] ∧ ¬bit19[t-2]))
 
 ~~~
-t | clk | c1 c2 LC
---|-----|----------
-0 |  0  | 0  0  1
-1 |  1  | 1  0  0
-2 |  1  | 1  1  0
-3 |  0  | 0  0  1
+t | bit19 | clk
+--|-------|-----
+0 |   0   |  1
+1 |   1   |  1   <- bit19 raises
+2 |   1   |  0   <- shift phase 1
+3 |   1   |  1   <- shift phase 2
+~~~
+
+~~~
+t | test  | clk
+--|-------|-----
+0 |   0   |  1
+1 |   1   |  0   <- test set - shift phase 1
+. |   1   |  0
+n |   0   |  1   <- test released - shift phase 2
 ~~~
 
 When shifting bit 0 is fed with the XOR of bits 17 and 22, unless the test bit is set, in which case the bit 17 is inverted (XORed with 1).
