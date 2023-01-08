@@ -47,7 +47,7 @@ On the 8580 the triangle bits are quite different, taking up more space with a c
 
 There is only one logical port surrounded by a few inverters. The result is the same but the intermediate (inverted) value is latched at sid_clk2.
 
-* /Tri_bitX = ¬((¬bitX ∧ TriXOR) ∨ (¬bitX ∧ ¬TriXOR))
+* /Tri_bitX = ¬((¬bitX ∧ TriXOR) ∨ (bitX ∧ ¬TriXOR))
 = ¬(TriXOR ⊕ bitX)
 
 [[images/Tri_bit_8580.png]]

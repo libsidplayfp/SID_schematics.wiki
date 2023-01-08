@@ -35,12 +35,12 @@ Reverse-engineering of the MOS 6581/8580 SID schematics by Leandro Nini and ttlw
 * [[6581 DACs]]
 * [[6581 Opamps]]
 * [[6581 Filter overview]]
+* [[6581 Audio output]]
 * [[8580 DACs]]
 * [[8580 Virtual ground]]
 * [[8580 AC Voltage divider]]
-* [[8580 Filter overview]]
 * [[8580 Opamps]]
-* [[Audio output]]
+* [[8580 Filter overview]]
 
 ## Paddles
 
